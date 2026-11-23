@@ -111,7 +111,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   protected fetchBooks(userId: string): void {
     this.currentShelf?.destroy();
     this.latestShelf?.destroy();
-    this.currentShelf = new BookShelfState(this.bookService, { userId, status: 2 }, 1, 6, () => this.observeSections());
+    this.currentShelf = new BookShelfState(this.bookService, { userId, status: 2 }, 2, 6, () => this.observeSections());
     this.latestShelf = new BookShelfState(this.bookService, { userId, status: 4 }, 6, 6, () => this.observeSections());
     this.currentShelf.reset();
     this.latestShelf.reset();

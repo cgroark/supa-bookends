@@ -6,7 +6,7 @@
   <app-skeleton variant="goal" label="Loading reading goal" />
 } @else {
   @if(goalForCurrentYear) {
-    <p>{{(currentBookCount / goalForCurrentYear) * 100  | number: '1.0-1' }}% of {{goalForCurrentYear}} books</p>
+    <p><span class="goal-count">{{currentBookCount}} of {{goalForCurrentYear}} books</span><span class="goal-divider" aria-hidden="true">·</span><span class="goal-percentage">{{(currentBookCount / goalForCurrentYear) * 100 | number: '1.0-1'}}%</span></p>
     @if(!showForm) {
       <button
         class="btn main-purple-button wider"

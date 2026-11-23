@@ -24,13 +24,21 @@ h2 {
   h2 { font-size: 1.2rem; }
   p { font-size: 1rem; margin-bottom: .75rem; }
   .main-purple-button:not(.save) { width: 100%; margin-left: 0; }
+  .goal-count, .goal-percentage { display: block; }
+  .goal-divider { display: none; }
 }
 
 @media (max-width: 768px) {
+  :host-context(.goals) {
+    .goal-count, .goal-percentage, .goal-divider { display: inline; }
+    .goal-divider { margin-inline: .4rem; }
+  }
   :host-context(.reading-content--single) {
     h2 { font-size: 1rem; }
     p { font-size: .9rem; }
     .main-purple-button:not(.save) { padding: .5rem .35rem; font-size: .85rem; }
+    .goal-count, .goal-percentage { display: block; }
+    .goal-divider { display: none; }
   }
 }
 

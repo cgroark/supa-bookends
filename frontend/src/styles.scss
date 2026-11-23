@@ -28,7 +28,11 @@ html, body {
 // Only authenticated pages with the fixed bottom nav need its clearance.
 @media screen and (max-width: 768px) {
   .root:has(app-navbar) {
-    padding-bottom: calc(90px + var(--safe-bottom));
+    display: flow-root;
+    padding-bottom: var(--safe-bottom);
+  }
+  .root:has(app-navbar) .main-body {
+    margin-bottom: calc(90px + var(--safe-bottom));
   }
 }
 .home-card {

@@ -15,3 +15,8 @@ main {
   min-height: calc(100vh - var(--safe-top) - var(--safe-bottom));
   min-height: calc(100svh - var(--safe-top) - var(--safe-bottom));
 }
+
+@media screen and (min-width: 769px) {
+  .main-body { padding-right: 1rem; padding-left: 1rem; }
+}
+
