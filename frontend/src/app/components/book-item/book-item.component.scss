@@ -14,10 +14,6 @@ h4, p, .rating {
   font-size: 13px;
 }
 
-h4.modal-text, h4.modal-text i, p.modal-text {
-  color: $light-black;
-}
-
 .book-item {
   margin: .5rem;
   position: relative;
@@ -103,7 +99,7 @@ button.dropdown-toggle {
     background: linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0) 0%,
-      $ivory
+      $light-black
     );
     pointer-events: none;
   }
@@ -116,6 +112,9 @@ button.btn-link {
 
 .modal-body {
   &.book-detail {
+    background: $light-black;
+    color: $ivory;
+    .modal-text, .modal-text i { color: $ivory; }
     img {
       max-width: 100%;;
     }

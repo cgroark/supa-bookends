@@ -10,7 +10,7 @@ import { NgOptionHighlightModule } from '@ng-select/ng-option-highlight';
 import { jwtDecode}  from 'jwt-decode';
 import { Book} from 'src/app/models/book.model';
 import { BookService } from 'src/app/services/book.service';
-import  {Observable, of, ReplaySubject, Subject} from 'rxjs'
+import  {firstValueFrom, Observable, of, ReplaySubject, Subject} from 'rxjs'
 import {
   catchError,
   debounceTime,
@@ -116,6 +116,7 @@ export class BookFormComponent implements OnInit, OnDestroy {
   ];
   private destroyed$ = new Subject<void>();
   private currentModal: any;
+  private overviewRequests = new WeakMap<object, Promise<string | null>>();
 
   constructor(private bookService: BookService, private http: HttpClient, private catalog: BookCatalogService, private systemMessageService: SystemMessageService, private modalService: NgbModal) {
 
@@ -239,24 +240,27 @@ export class BookFormComponent implements OnInit, OnDestroy {
     return description?.value || null;
   }
 
-  private fetchOpenLibraryOverview(book: any): void {
+  private fetchOpenLibraryOverview(book: any): Promise<string | null> {
     if (!book?.openLibraryWorkKey || book.overview) {
-      return;
+      return Promise.resolve(book?.overview ?? null);
     }
+    const existingRequest = this.overviewRequests.get(book);
+    if (existingRequest) return existingRequest;
 
     const workKey = book.openLibraryWorkKey.startsWith('/')
       ? book.openLibraryWorkKey
       : `/works/${book.openLibraryWorkKey}`;
 
-    this.http.get<any>(`https://openlibrary.org${workKey}.json`).pipe(
+    const request = firstValueFrom(this.http.get<any>(`https://openlibrary.org${workKey}.json`).pipe(
       map((work) => this.getOpenLibraryOverview(work)),
       catchError(() => of(null)),
       takeUntil(this.destroyed$),
-    ).subscribe((overview) => {
-      if (this.selectedBook === book) {
-        this.selectedBook.overview = overview;
-      }
+    ), { defaultValue: null }).then((overview) => {
+      book.overview = overview;
+      return overview;
     });
+    this.overviewRequests.set(book, request);
+    return request;
   }
 
   protected onBookChange(selected: any): void {
@@ -290,25 +294,27 @@ export class BookFormComponent implements OnInit, OnDestroy {
     this.isExpanded = !this.isExpanded;
   }
 
-  protected onSubmit(): void {
+  protected async onSubmit(): Promise<void> {
     const token = localStorage.getItem('auth_token_bookends');
     const decodedToken: any = token ? jwtDecode(token) : null;
 
     if (this.form.valid && decodedToken) {
       this.isSubmitting = true;
+      const selectedBook = this.selectedBook;
+      const overview = selectedBook ? await this.fetchOpenLibraryOverview(selectedBook) : null;
       const userId = decodedToken.sub;
       const { title, author, format, status, rating, end, comments } = this.form.controls;
 
       const newBook = {
         title: title.value,
         author: author.value,
-        overview: this.selectedBook ? this.selectedBook.overview : null,
+        overview,
         format: format.value,
         status: status.value,
         rating: rating.value,
         end_date: end.value ? this.formatDate(end.value) : null,
         comments: comments.value,
-        image_url: this.selectedBook?.image_url ?? null,
+        image_url: selectedBook?.image_url ?? null,
         user_id: userId,
       };
 
