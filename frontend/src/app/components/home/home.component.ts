@@ -44,7 +44,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   protected get recentBooks(): Book[] { return this.latestShelf?.books ?? []; }
   protected isLoadingConnections = false;
   protected selectedBook: any;
-  protected get noBooks(): boolean { return !!this.latestShelf && !this.latestShelf.loading && !this.latestShelf.total; }
   protected userId: string = '';
   protected user: any;
   protected existingConnections: User[] = [];
