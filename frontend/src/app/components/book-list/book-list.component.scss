@@ -1,6 +1,7 @@
 @import '../../../styles/variables';
 :host { display: block; color: $ivory; }
 .library-overview { display: grid; gap: 1.25rem; align-items: start; }
+.library-overview > .reading { margin-bottom: 0; }
 .library-tools { min-width: 0; }
 @media (min-width: 992px) { .library-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); } }
 .library-title { font: 500 1.4rem $font-saira; i { color: $salmon; } }
